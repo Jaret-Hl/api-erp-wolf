@@ -1,198 +1,443 @@
-# 🚀 Guía de Ejecución del Proyecto API
+## Table `users`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `email` | `text` |  Unique |
+| `password_hash` | `text` |  |
+| `name` | `text` |  Nullable |
+| `role_id` | `int4` |  Nullable |
+| `created_by_user_id` | `int4` |  Nullable |
+| `updated_by_user_id` | `int4` |  Nullable |
+| `is_active` | `bool` |  |
+
+## Table `server`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `server_name` | `text` |  Unique |
+| `database_name` | `text` |  |
+| `url` | `text` |  Nullable |
+| `username` | `text` |  Nullable |
+| `password` | `text` |  Nullable |
+| `created_by_user_id` | `int4` |  Nullable |
+| `updated_by_user_id` | `int4` |  Nullable |
+
+## Table `license`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  |
+| `server_id` | `int4` |  |
+| `type_of_service` | `text` |  |
+| `intelisis_menu` | `text` |  Nullable |
+| `intelisis_version` | `text` |  Nullable |
+| `modules` | `text` |  Nullable |
+| `cfdi_version` | `text` |  Nullable |
+| `csd_certificate` | `text` |  Nullable |
+| `csd_expiration_date` | `date` |  Nullable |
+| `change_ce` | `text` |  Nullable |
+| `created_by_user_id` | `int4` |  Nullable |
+| `updated_by_user_id` | `int4` |  Nullable |
+
+## Table `service_order`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `license_id` | `int4` |  |
+| `order_number` | `text` |  Nullable Unique |
+| `status` | `text` |  |
+| `available_licenses` | `int4` |  |
+| `average_monthly_licenses` | `numeric` |  |
+| `unit_cost_iva` | `numeric` |  |
+| `months` | `int4` |  |
+| `order_date` | `timestamptz` |  Nullable |
+| `license_start_date` | `date` |  Nullable |
+| `total_cost_iva` | `numeric` |  |
+| `request_data` | `text` |  Nullable |
+| `order_data` | `text` |  Nullable |
+
+## Table `enterprise`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `code_enterprise` | `text` |  Unique |
+| `name` | `text` |  Unique |
+| `plaza` | `text` |  Nullable |
+| `is_active` | `bool` |  |
+| `created_by_user_id` | `int4` |  |
+| `updated_by_user_id` | `int4` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  Nullable |
+
+## Table `enterprise_tenant`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `enterprise_id` | `int4` | Primary |
+| `tenant_id` | `int4` | Primary |
+| `created_at` | `timestamptz` |  |
+| `created_by_user_id` | `int4` |  Nullable |
+
+## Table `tenant`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `name` | `text` |  Unique |
+| `description` | `text` |  Nullable |
+| `link` | `text` |  Nullable Unique |
+| `is_active` | `bool` |  |
+| `created_by_user_id` | `int4` |  |
+| `updated_by_user_id` | `int4` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  Nullable |
+
+## Table `token_blacklist`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `token` | `text` |  Unique |
+| `revoked_at` | `timestamptz` |  Nullable |
+| `expires_at` | `timestamptz` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `biometric_device`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `tenant_id` | `int4` |  |
+| `brand` | `text` |  |
+| `model` | `text` |  |
+| `serial_number` | `text` |  Unique |
+| `reception_date` | `date` |  Nullable |
+| `installation_date` | `date` |  Nullable |
+| `warranty_period` | `text` |  Nullable |
+| `status` | `bool` |  Nullable |
+| `location_state` | `text` |  Nullable |
+| `branch` | `text` |  Nullable |
+| `hc_count` | `int4` |  Nullable |
+| `observations` | `text` |  Nullable |
+| `created_by_user_id` | `int4` |  |
+| `updated_by_user_id` | `int4` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  Nullable |
+
+## Table `roles`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `name` | `varchar` |  Unique |
+| `description` | `text` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+| `updated_at` | `timestamptz` |  Nullable |
+
+## Table `permissions`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `name` | `varchar` |  Unique |
+| `description` | `text` |  Nullable |
+| `resource` | `varchar` |  |
+| `action` | `varchar` |  |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `user_roles`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `user_id` | `int4` |  |
+| `role_id` | `int4` |  |
+| `assigned_at` | `timestamptz` |  Nullable |
+| `assigned_by` | `int4` |  Nullable |
+
+## Table `role_permissions`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `role_id` | `int4` |  |
+| `permission_id` | `int4` |  |
+
+## Table `enterprise_certificates`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  |
+| `type` | `text` |  |
+| `cer_url` | `text` |  Nullable |
+| `key_url` | `text` |  Nullable |
+| `password` | `text` |  Nullable |
+| `expiration_date` | `date` |  |
+| `created_at` | `timestamptz` |  Nullable |
+| `created_by_user_id` | `int4` |  Nullable |
+
+## Table `enterprise_documents`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  |
+| `category` | `text` |  |
+| `filename` | `text` |  |
+| `file_url` | `text` |  |
+| `expiration_date` | `date` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+| `created_by_user_id` | `int4` |  Nullable |
+
+## Table `enterprise_settings`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `enterprise_id` | `int4` | Primary |
+| `payment_period` | `text` |  Nullable |
+| `salary_zone` | `text` |  Nullable |
+| `isr_calculation_type` | `text` |  Nullable |
+| `use_sdi` | `bool` |  Nullable |
+| `custom_holidays` | `jsonb` |  Nullable |
+| `user_limit` | `int4` |  Nullable |
+| `updated_at` | `timestamptz` |  Nullable |
+
+## Table `enterprise_contact`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  |
+| `role` | `text` |  |
+| `name` | `text` |  Nullable |
+| `email` | `text` |  |
+| `phone` | `text` |  Nullable |
+
+## Table `enterprise_branch`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  |
+| `name` | `text` |  |
+| `address` | `text` |  Nullable |
+| `phone` | `text` |  Nullable |
+| `is_active` | `bool` |  Nullable |
+
+## Table `enterprise_log`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  Nullable |
+| `user_id` | `int4` |  Nullable |
+| `action` | `text` |  |
+| `details` | `jsonb` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `enterprise_subscription`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  |
+| `plan_name` | `text` |  |
+| `max_users` | `int4` |  Nullable |
+| `max_timbres` | `int4` |  Nullable |
+| `price` | `numeric` |  Nullable |
+| `renewal_date` | `date` |  |
+| `status` | `text` |  Nullable |
+
+## Table `service_provider`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `name` | `text` |  |
+| `url_api` | `text` |  Nullable |
+| `is_active` | `bool` |  Nullable |
+
+## Table `client`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `code_client` | `text` |  Unique |
+| `business_name` | `text` |  |
+| `commercial_name` | `text` |  Nullable |
+| `rfc` | `text` |  Unique |
+| `industry` | `text` |  Nullable |
+| `contact_name` | `text` |  Nullable |
+| `email` | `text` |  Nullable |
+| `phone` | `text` |  Nullable |
+| `created_by_user_id` | `int4` |  |
+| `updated_by_user_id` | `int4` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  Nullable |
+| `is_active` | `bool` |  |
+
+## Table `enterprise_risk_rate`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `enterprise_id` | `int4` |  |
+| `registration_number` | `text` |  |
+| `presentation_folio` | `text` |  Nullable |
+| `presentation_date` | `date` |  Nullable |
+| `observations` | `text` |  Nullable |
+| `risk_rate` | `numeric` |  |
+| `class` | `text` |  |
+| `fiscal_year` | `int4` |  |
+| `start_date` | `date` |  |
+| `end_date` | `date` |  Nullable |
+| `created_by_user_id` | `int4` |  |
+| `updated_by_user_id` | `int4` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+| `updated_at` | `timestamptz` |  Nullable |
+
+## RLS Policies
+
+### `roles`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all roles (anon)` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `Delete roles` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `Enable read access for all roles` | SELECT | public | PERMISSIVE | `true` | — |
+| `Upd for all roles` | UPDATE | public | PERMISSIVE | `true` | `true` |
+
+### `users`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all users (anon)` | INSERT | anon | PERMISSIVE | — | `true` |
+| `Enable read access for all users` | SELECT | public | PERMISSIVE | `true` | — |
+
+### `permissions`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all permissions (anon)` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `Delete permissions` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `Enable read access for all permisions` | SELECT | public | PERMISSIVE | `true` | — |
+| `Upd for all permissions` | UPDATE | public | PERMISSIVE | `true` | `true` |
+
+### `user_roles`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all users roles (anon)` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `Deelete user roles` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `Enable read access for all user roles` | SELECT | public | PERMISSIVE | `true` | — |
+| `Upd for all user roles` | UPDATE | public | PERMISSIVE | `true` | `true` |
+
+### `tenant`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all users (anon)` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `Delete tenants` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `Read for all users` | SELECT | public | PERMISSIVE | `true` | — |
+| `Upd for all users` | UPDATE | public | PERMISSIVE | `true` | `true` |
+
+### `role_permissions`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all roles permissions (anon)` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `Delete role and permissions` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `Enable read access for all role permissions` | SELECT | public | PERMISSIVE | `true` | — |
+| `Upd role and permission` | UPDATE | public | PERMISSIVE | `true` | `true` |
+
+### `enterprise`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Enable read access for all users` | SELECT | public | PERMISSIVE | `true` | — |
+| `Upd for all users` | UPDATE | public | PERMISSIVE | `true` | `true` |
+
+### `enterprise_tenant`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Enable read access for all users` | SELECT | public | PERMISSIVE | `true` | — |
+
+### `biometric_device`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert biometric_device for all users` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `Enable read access for all users` | SELECT | public | PERMISSIVE | `true` | — |
+
+### `token_blacklist`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all users (anon)` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+
+### `client`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Allow insert for all users` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `Enable read access for all users` | SELECT | public | PERMISSIVE | `true` | — |
+
+### `enterprise_risk_rate`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Enable read access for all users` | SELECT | public | PERMISSIVE | `true` | — |
 
-Bienvenido 👋  
-A continuación encontrarás los pasos necesarios para configurar y ejecutar el proyecto API de manera local.
-
----
-
-# 📋 Requisitos Previos
-
-Antes de comenzar, asegúrate de tener instalado:
-
-- Node.js
-- PNPM
-- Git
-
-Puedes validar las versiones instaladas con:
-
-```bash
-node -v
-pnpm -v
-git --version
-```
-
----
-
-# 1️⃣ Clonar el repositorio
-
-Clona el proyecto utilizando la URL proporcionada:
-
-```bash
-git clone <URL_DEL_PROYECTO>
-```
-
-Accede a la carpeta del proyecto:
-
-```bash
-cd nombre-del-proyecto
-```
-
----
-
-# 2️⃣ Instalar dependencias
-
-Ejecuta el siguiente comando para instalar todas las dependencias necesarias del proyecto:
-
-```bash
-pnpm i
-```
-
-## 📦 ¿Qué hace este comando?
-
-- Descarga todas las librerías necesarias
-- Instala dependencias definidas en `package.json`
-- Genera la carpeta `node_modules`
-- Prepara el entorno para ejecutar la aplicación
-
----
-
-# 3️⃣ Configurar variables de entorno
-
-Crear un archivo llamado `.env` en la raíz del proyecto.
-
-Ejemplo:
-
-```env
-PORT=3000
-
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=123456
-DB_NAME=database
-
-JWT_SECRET=secret_key
-```
-
-## ⚠️ Importante
-
-Las variables pueden cambiar dependiendo del entorno o configuración solicitada.
-
----
-
-# 4️⃣ Compilar el proyecto
-
-Ejecuta el siguiente comando:
-
-```bash
-pnpm run build
-```
-
-## 🛠️ ¿Qué realiza este proceso?
-
-Este comando genera una versión compilada y optimizada del proyecto para su ejecución.
-
-Dependiendo de la configuración del proyecto, puede realizar:
-
-- Transpilación de TypeScript a JavaScript
-- Validación de errores de compilación
-- Optimización del código
-- Generación de archivos finales
-- Creación de la carpeta `dist`
-
----
-
-# 5️⃣ Ejecutar el proyecto
-
-Inicia el servidor con:
-
-```bash
-pnpm start
-```
-
-## ✅ Resultado esperado
-
-Si todo fue configurado correctamente, la API quedará ejecutándose en:
-
-```bash
-http://localhost:3000
-```
-
-O en el puerto definido dentro del archivo `.env`.
-
----
-
-# 📁 Estructura esperada del proyecto
-
-```bash
-project/
-│
-├── src/
-├── dist/
-├── node_modules/
-├── .env
-├── package.json
-├── pnpm-lock.yaml
-└── README.md
-```
-
----
-
-# 🧩 Comandos útiles
-
-## Ejecutar en modo desarrollo
-
-```bash
-pnpm run dev
-```
-
-## Ejecutar linter
-
-```bash
-pnpm run lint
-```
-
-## Ejecutar pruebas
-
-```bash
-pnpm test
-```
-
----
-
-# 🚨 Posibles errores comunes
-
-## Error: `pnpm command not found`
-
-Instalar PNPM globalmente:
-
-```bash
-npm install -g pnpm
-```
-
----
-
-## Error: Variables de entorno faltantes
-
-Verificar que el archivo `.env` exista y contenga todas las variables requeridas.
-
----
-
-## Error: Puerto en uso
-
-Cambiar el puerto en `.env` o detener el proceso que lo esté utilizando.
-
----
-
-# ✅ Recomendaciones
-
-- Mantener actualizado Node.js
-- No subir el archivo `.env` al repositorio
-- Utilizar variables seguras para producción
-- Ejecutar siempre `pnpm run build` antes de producción
-
----
-
-# 🎯 Proyecto listo
-
-Con estos pasos la API debería ejecutarse correctamente en tu entorno local.

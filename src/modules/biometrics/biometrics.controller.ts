@@ -2,18 +2,14 @@
 import { Request, Response } from "express";
 import { supabase } from '../../core/db.js';
 import { parsePagination, formatPaginatedResponse } from "../../shared/utils/pagination.js";
+import { BiometricCreateDTO } from "./biometrics.schema.js";
 
 export const getBiometrics = async (req: Request, res: Response) => {
   const { status, search, page, limit } = req.query;
   const userId = req.user?.id;
   const pagination = parsePagination(page as string | number, limit as string | number);
   
-  let query = supabase.from("biometric_device").select("*, tenant:tenant_id(id, name)", { count: "exact" });
-  
-  // Filter by current user
-  if (userId) {
-    query = query.eq("created_by_user_id", userId);
-  }
+  let query = supabase.from("biometric_device").select("*, tenant:tenant_id(id, name)", { count: "exact" });  
   
   // 3. aplicar filtro condicionalmente
   if (status !== undefined) {
@@ -61,33 +57,59 @@ export const getBiometricById = async (req: Request, res: Response) => {
     return res.status(500).json({ error: "Error interno del servidor" });
   if (!data) return res.status(404).json({ error: "No se encontró el biométrico" });
 
-  // Authorization check - user must own the resource
-  if (data.created_by_user_id !== userId) {
-    return res.status(403).json({ error: "No tienes permiso para acceder a este recurso" });
-  }
-
   res.json(data);
 };
 
 export const createBiometric = async (req: Request, res: Response) => {
   const userId = req.user?.id;
-  const { tenant_id, brand, model, serial_number, reception_date, installation_date, warranty_period, status, location_state, branch, hc_count, observations } = req.body;
-  
+  const {
+    tenant_id,
+    brand,
+    model,
+    serial_number,
+    reception_date,
+    installation_date,
+    warranty_period,
+    status,
+    location_state,
+    branch,
+    hc_count,
+    observations,
+  } = req.body as BiometricCreateDTO;
+
   if (!userId) {
     return res.status(401).json({ error: "Usuario no autenticado" });
   }
-  
-  if (!tenant_id || !brand || !model || !serial_number) {
-    return res.status(400).json({ error: "Faltan datos requeridos" });
-  }
-  
+
+  const payload = {
+    tenant_id,
+    brand,
+    model,
+    serial_number,
+    reception_date,
+    installation_date,
+    warranty_period,
+    status,
+    location_state,
+    branch,
+    hc_count,
+    observations,
+    created_by_user_id: userId,
+  };
+
   const { data, error } = await supabase
     .from("biometric_device")
-    .insert([{ tenant_id, brand, model, serial_number, reception_date, installation_date, warranty_period, status, location_state, branch, hc_count, observations, created_by_user_id: userId }])
+    .insert([payload])
     .select("*, tenant:tenant_id(id, name)");
 
-  if (error)
-    return res.status(500).json({ error: "Error interno del servidor" });
+  if (error) {
+    return res.status(500).json({ error: error.message ?? "Error interno del servidor" });
+  }
+
+  if (!data || data.length === 0) {
+    return res.status(500).json({ error: "No se pudo crear el biométrico" });
+  }
+
   res.status(201).json(data[0]);
 };
 
